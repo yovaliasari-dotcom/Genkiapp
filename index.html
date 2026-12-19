@@ -112,27 +112,29 @@
       --shadow-retro: 0 4px 0 rgba(0, 0, 0, 0.38);
     }
 
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      transition: background-color 0.25s ease, color 0.25s ease;
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-font-smoothing: antialiased;
-    }
-
+    /* Pastikan root dokumen & body selalu dapat digulir 1 jari di browser maupun mode PWA terpasang */
     html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
       height: auto;
-      overflow-y: visible;
+      min-height: 100%;
+      overflow: visible;
+      overscroll-behavior-y: auto;
     }
 
     body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: visible;
+      overscroll-behavior-y: auto;
       background-color: var(--bg-main);
       color: var(--text-main);
       transition: background-color 0.25s ease, color 0.25s ease;
-      height: auto;
-      overflow-y: visible;
       -webkit-overflow-scrolling: touch;
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
@@ -170,7 +172,6 @@
     .app-shell-safe {
       width: 100%;
       max-width: 100%;
-      overflow-x: clip;
       padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px));
     }
     .fab-safe {
