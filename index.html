@@ -706,7 +706,7 @@
               <button onclick="goTodayDaily()" class="wabi-btn-primary px-3 py-2 text-xs font-extrabold shrink-0">Hari Ini</button>
             </div>
             <div class="flex items-center justify-between sm:justify-end gap-1.5">
-              <span id="capacity-percent-badge" class="px-2.5 py-1.5 rounded-full text-[11px] font-extrabold border border-soft" style="background-color: #FFD600; color: #1A1F36;">Terisi 0%</span>
+              <span id="capacity-percent-badge" class="px-2.5 py-1.5 rounded-full text-[11px] font-extrabold border border-soft" style="background-color: #FFD600; color: #1A1F36;">0/0 Selesai</span>
               <div class="flex items-center gap-1.5">
                 <button onclick="loadBalancedSchedule()" class="wabi-btn-ghost px-3 py-1.5 text-xs font-bold">Contoh</button>
                 <button onclick="confirmClearDaySchedule()" class="wabi-btn-ghost px-3 py-1.5 text-xs font-extrabold" style="color: #FF2E88;">Kosongkan</button>
@@ -740,13 +740,13 @@
           </div>
         </section>
 
-        <!-- Formulir Tambah / Edit Blok Waktu -->
+        <!-- Formulir Tambah / Edit Agenda -->
         <section class="wabi-card p-4 space-y-3">
-          <h3 class="font-display font-extrabold text-sm text-main">Susun Blok Waktu</h3>
+          <h3 class="font-display font-extrabold text-sm text-main">Susun Agenda</h3>
           <form id="block-form" onsubmit="handleBlockSubmit(event)" class="space-y-2.5">
             <input type="hidden" id="block-edit-id" value="" />
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-              <input type="text" id="block-title" required placeholder="Nama agenda atau blok kegiatan..." class="sm:col-span-6 wabi-input px-3 py-2 text-xs font-medium" />
+              <input type="text" id="block-title" required placeholder="Nama agenda atau kegiatan..." class="sm:col-span-6 wabi-input px-3 py-2 text-xs font-medium" />
               <input type="date" id="block-date" class="sm:col-span-3 wabi-input px-2.5 py-2 text-xs font-medium" />
               <select id="block-category" class="sm:col-span-3 wabi-input px-2.5 py-2 text-xs font-semibold">
                 <option value="Pekerjaan">Pekerjaan</option>
@@ -755,33 +755,21 @@
               </select>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-12 gap-2">
-              <div class="sm:col-span-3">
-                <label class="block text-[10px] font-bold text-sub mb-0.5">Mulai</label>
-                <input type="time" id="block-start" value="08:00" onchange="checkDanielPinkTip()" class="w-full wabi-input px-2.5 py-1.5 text-xs font-semibold" />
-              </div>
-              <div class="sm:col-span-3">
-                <label class="block text-[10px] font-bold text-sub mb-0.5">Selesai</label>
-                <input type="time" id="block-end" value="09:30" class="w-full wabi-input px-2.5 py-1.5 text-xs font-semibold" />
-              </div>
-              <div class="col-span-2 sm:col-span-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
                 <label class="block text-[10px] font-bold text-sub mb-0.5">Level Fokus</label>
-                <select id="block-focus" onchange="checkDanielPinkTip()" class="w-full wabi-input px-2.5 py-1.5 text-xs font-semibold">
+                <select id="block-focus" class="w-full wabi-input px-2.5 py-1.5 text-xs font-semibold">
                   <option value="Sangat Tinggi">Sangat Tinggi</option>
                   <option value="Tinggi">Tinggi</option>
                   <option value="Sedang" selected>Sedang</option>
-                  <option value="Buffer">Buffer (Cadangan)</option>
+                  <option value="Buffer">Cadangan</option>
                   <option value="Istirahat">Istirahat</option>
                 </select>
               </div>
-              <div class="col-span-2 sm:col-span-3">
+              <div>
                 <label class="block text-[10px] font-bold text-sub mb-0.5">Catatan Singkat</label>
                 <input type="text" id="block-note" placeholder="Opsional..." class="w-full wabi-input px-2.5 py-1.5 text-xs" />
               </div>
-            </div>
-
-            <div id="daniel-pink-tip" class="hidden p-2.5 rounded-xl border border-soft text-[11px] font-bold" style="background-color: var(--accent-orange-soft); color: var(--text-main);">
-              Tips Jam Energi: Tugas fokus sangat tinggi lebih optimal diletakkan di pagi hari daripada jam kantuk siang (13.00–15.00).
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -796,7 +784,7 @@
                 </label>
                 <label class="inline-flex items-center gap-1.5 cursor-pointer">
                   <input type="checkbox" id="flag-buffer" class="wabi-checkbox !w-4 !h-4" />
-                  <span>Waktu Cadangan</span>
+                  <span>Cadangan</span>
                 </label>
               </div>
               <div class="flex items-center gap-1.5">
@@ -807,9 +795,9 @@
           </form>
         </section>
 
-        <!-- Daftar Blok Waktu Harian -->
+        <!-- Daftar Agenda Harian -->
         <section class="wabi-card p-4 space-y-2.5">
-          <h3 class="font-display font-extrabold text-sm text-main">Daftar Jadwal</h3>
+          <h3 class="font-display font-extrabold text-sm text-main">Daftar Agenda</h3>
           <div id="blocks-list" class="space-y-2"></div>
         </section>
       </div>
@@ -870,14 +858,13 @@
             <form onsubmit="quickAddMonthlyAgenda(event)" class="space-y-2 pt-2 border-t border-soft/20">
               <input type="text" id="monthly-quick-title" required placeholder="Tambah cepat ke tanggal ini..." class="w-full wabi-input px-3 py-1.5 text-xs" />
               <div class="grid grid-cols-2 gap-1.5">
-                <input type="time" id="monthly-quick-time" value="09:00" class="wabi-input px-2 py-1.5 text-xs font-semibold" />
                 <select id="monthly-quick-cat" class="wabi-input px-2 py-1.5 text-xs font-semibold">
                   <option value="Pekerjaan">Kerja</option>
                   <option value="Rumah">Rumah</option>
                   <option value="Pribadi">Pribadi</option>
                 </select>
+                <button type="submit" class="wabi-btn-primary w-full py-1.5 text-xs font-extrabold">+ Tambah</button>
               </div>
-              <button type="submit" class="wabi-btn-primary w-full py-2 text-xs font-extrabold">+ Tambah</button>
             </form>
           </section>
         </div>
@@ -936,120 +923,118 @@
     </main>
 
     <!-- ======================================================================= -->
-    <!-- TAB 2: GRAFIK & PROGRES TERHUBUNG                                       -->
+    <!-- TAB 2: GRAFIK & PROGRES TERHUBUNG (HARIAN -> MINGGUAN -> BULANAN -> TAHUNAN) -->
     <!-- ======================================================================= -->
     <main id="tab-progress" class="hidden space-y-4">
-      <section class="wabi-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <input type="date" id="progress-date-picker" onchange="setProgressDate(this.value)" class="wabi-input px-2.5 py-1.5 text-xs font-semibold" />
-          <button onclick="setProgressDate(TODAY_KEY)" class="wabi-btn-primary px-3 py-1.5 text-xs font-semibold">Hari Ini</button>
-          <button onclick="loadProgressSimulationData()" class="wabi-btn-ghost px-3 py-1.5 text-xs font-semibold">Simulasi Data</button>
-        </div>
-        <div class="flex flex-wrap items-center gap-1">
-          <button onclick="setProgressCatFilter('Semua')" class="cat-pill active px-2.5 py-1 rounded-xl text-xs font-semibold" data-filter-group="progress" data-cat="Semua">Semua</button>
-          <button onclick="setProgressCatFilter('Rumah')" class="cat-pill px-2.5 py-1 rounded-xl text-xs font-semibold" data-filter-group="progress" data-cat="Rumah">Rumah</button>
-          <button onclick="setProgressCatFilter('Pekerjaan')" class="cat-pill px-2.5 py-1 rounded-xl text-xs font-semibold" data-filter-group="progress" data-cat="Pekerjaan">Kerja</button>
-          <button onclick="setProgressCatFilter('Pribadi')" class="cat-pill px-2.5 py-1 rounded-xl text-xs font-semibold" data-filter-group="progress" data-cat="Pribadi">Pribadi</button>
-        </div>
-      </section>
-
-      <!-- Alur Progres Terhubung -->
-      <section class="wabi-card p-4">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <h2 class="font-display font-bold text-base text-main">Progres Terhubung</h2>
-          <span id="cascade-week-perfect-badge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full text-white border border-[#4A3B36]" style="background-color: #7FB08C;">Pekan Sempurna 100%</span>
-        </div>
-        <div id="cascade-flow-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
-      </section>
-
-      <!-- Checklist Cepat + Grafik Harian -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <section class="lg:col-span-5 wabi-card p-4">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <div>
-              <h3 class="font-display font-bold text-sm text-main">Checklist Cepat</h3>
-              <p id="progress-quick-date-label" class="text-[11px] text-sub">—</p>
-            </div>
-            <button onclick="openDateInDaily(activeProgressDate)" class="text-xs font-bold hover:underline" style="color: #D65A85;">Edit →</button>
+      <!-- Kontrol Tanggal, Filter Kategori & Tombol Simulasi -->
+      <section class="wabi-card p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="font-display font-extrabold text-base text-main">Grafik &amp; Progres</h2>
+            <span id="cascade-week-perfect-badge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-extrabold text-white border border-[#1A1F36]" style="background-color: #00C853;">Pekan Sempurna 100%!</span>
           </div>
-          <div id="progress-quick-checklist" class="space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
+          <div class="flex items-center gap-1.5">
+            <input type="date" id="progress-date-picker" onchange="setProgressDate(this.value)" class="wabi-input px-2.5 py-1.5 text-xs font-bold" />
+            <button onclick="loadProgressSimulationData()" class="wabi-btn-accent px-3 py-1.5 text-xs font-extrabold shrink-0">Simulasi 1 Pekan</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="setProgressCatFilter('Semua')" class="cat-pill active px-3 py-1 rounded-xl text-[11px] font-bold shrink-0" data-filter-group="progress" data-cat="Semua">Semua</button>
+          <button onclick="setProgressCatFilter('Pekerjaan')" class="cat-pill px-3 py-1 rounded-xl text-[11px] font-bold shrink-0" data-filter-group="progress" data-cat="Pekerjaan">Kerja</button>
+          <button onclick="setProgressCatFilter('Rumah')" class="cat-pill px-3 py-1 rounded-xl text-[11px] font-bold shrink-0" data-filter-group="progress" data-cat="Rumah">Rumah</button>
+          <button onclick="setProgressCatFilter('Pribadi')" class="cat-pill px-3 py-1 rounded-xl text-[11px] font-bold shrink-0" data-filter-group="progress" data-cat="Pribadi">Pribadi</button>
+        </div>
+
+        <!-- 4 Kartu Alur Progres Terhubung -->
+        <div id="cascade-flow-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </section>
+
+      <!-- Progres Harian + Checklist Cepat -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <section class="lg:col-span-5 wabi-card p-4 space-y-3">
+          <h3 class="font-display font-extrabold text-sm text-main">Ringkasan Harian</h3>
+          <div class="flex flex-col sm:flex-row lg:flex-col items-center gap-4">
+            <div id="chart-daily-donut" class="w-36 h-36 shrink-0"></div>
+            <div id="chart-daily-cats" class="w-full space-y-2"></div>
+          </div>
+          <div id="chart-daily-pillars" class="grid grid-cols-2 gap-2 pt-1"></div>
         </section>
 
-        <section class="lg:col-span-7 wabi-card p-4">
-          <h3 class="font-display font-bold text-sm text-main mb-3">Progres Harian</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-            <div class="sm:col-span-5 flex justify-center">
-              <div id="chart-daily-donut" class="w-36 h-36"></div>
+        <section class="lg:col-span-7 wabi-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display font-extrabold text-sm text-main">Checklist Cepat Harian</h3>
+              <p id="progress-quick-date-label" class="text-[11px] font-semibold text-sub">Hari Ini</p>
             </div>
-            <div class="sm:col-span-7 space-y-2.5">
-              <div id="chart-daily-cats" class="space-y-2"></div>
-              <div id="chart-daily-pillars" class="grid grid-cols-2 gap-1.5 pt-2 border-t border-soft"></div>
-            </div>
+            <button onclick="openDateInDaily(activeProgressDate)" class="text-xs font-extrabold hover:underline" style="color: #FF2E88;">Edit Agenda →</button>
           </div>
+          <div id="progress-quick-checklist" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
         </section>
       </div>
 
       <!-- Grafik Mingguan -->
-      <section class="wabi-card p-4">
-        <div class="flex items-center justify-between gap-2 mb-2.5">
-          <h3 class="font-display font-bold text-sm text-main">Grafik Mingguan</h3>
-          <span id="chart-weekly-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full wabi-surface text-sub">0%</span>
+      <section class="wabi-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-display font-extrabold text-sm text-main">Progres Mingguan (7 Hari)</h3>
+          <span id="chart-weekly-badge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border border-[#1A1F36]">0%</span>
         </div>
         <div id="chart-weekly-svg" class="w-full overflow-x-auto"></div>
       </section>
 
-      <!-- Grafik Bulanan -->
+      <!-- Grafik Bulanan + Heatmap -->
       <section class="wabi-card p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="font-display font-bold text-sm text-main">Grafik Bulanan</h3>
-            <p id="chart-monthly-subtitle" class="text-[11px] text-sub"></p>
-          </div>
-          <div class="flex items-center gap-1 text-[10px] font-medium text-sub">
-            <span>0%</span>
-            <span class="w-2.5 h-2.5 rounded-sm border border-soft" style="background-color: var(--bg-elevated);"></span>
-            <span class="w-2.5 h-2.5 rounded-sm" style="background-color: #CEE4D3;"></span>
-            <span class="w-2.5 h-2.5 rounded-sm" style="background-color: #A5CCA8;"></span>
-            <span class="w-2.5 h-2.5 rounded-sm" style="background-color: #7FB08C;"></span>
-            <span>100%</span>
-          </div>
+        <div>
+          <h3 class="font-display font-extrabold text-sm text-main">Progres Bulanan</h3>
+          <p id="chart-monthly-subtitle" class="text-[11px] font-semibold text-sub"></p>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <div class="lg:col-span-6">
-            <div id="chart-monthly-weeks-svg" class="w-full"></div>
-          </div>
-          <div class="lg:col-span-6">
-            <div id="chart-monthly-heatmap" class="grid grid-cols-7 gap-1"></div>
+          <div id="chart-monthly-weeks-svg" class="lg:col-span-6 wabi-surface p-3"></div>
+          <div class="lg:col-span-6 wabi-surface p-3 space-y-2">
+            <p class="text-[11px] font-extrabold text-sub">Peta Aktivitas Harian</p>
+            <div id="chart-monthly-heatmap" class="grid grid-cols-7 gap-1.5"></div>
           </div>
         </div>
       </section>
 
       <!-- Grafik Tahunan -->
       <section class="wabi-card p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <h3 class="font-display font-bold text-sm text-main">Grafik Tahunan</h3>
-            <p id="chart-yearly-subtitle" class="text-[11px] text-sub"></p>
+            <h3 class="font-display font-extrabold text-sm text-main">Progres Tahunan (12 Bulan)</h3>
+            <p id="chart-yearly-subtitle" class="text-[11px] font-semibold text-sub"></p>
           </div>
-          <div id="chart-yearly-consistency" class="flex flex-wrap gap-1.5 text-[11px] font-semibold"></div>
+          <div id="chart-yearly-consistency" class="text-[11px] font-extrabold"></div>
         </div>
         <div id="chart-yearly-svg" class="w-full overflow-x-auto"></div>
-        <div id="chart-yearly-cats" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-soft"></div>
+        <div id="chart-yearly-cats" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1"></div>
       </section>
     </main>
 
     <!-- ======================================================================= -->
-    <!-- TAB 3: BUKU CATATAN                                                     -->
+    <!-- TAB 3: BUKU CATATAN (DENGAN TEMPLATE YANG BISA DIEDIT)                  -->
     <!-- ======================================================================= -->
     <main id="tab-notes" class="hidden">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <section class="lg:col-span-5 wabi-card p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <h2 class="font-display font-extrabold text-base text-main">Buku Catatan</h2>
               <span id="badge-notes-count" class="pink-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span>
             </div>
-            <button onclick="createNewNote()" class="wabi-btn-primary px-3 py-1.5 text-xs font-extrabold">+ Baru</button>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openNoteTemplateModal()" class="wabi-btn-accent px-2.5 py-1.5 text-xs font-extrabold">Template</button>
+              <button onclick="createNewNote()" class="wabi-btn-primary px-3 py-1.5 text-xs font-extrabold">+ Baru</button>
+            </div>
+          </div>
+
+          <!-- Bar Cepat Pakai / Edit Template -->
+          <div class="wabi-surface p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wide text-sub">Pakai Template Cepat</span>
+              <button onclick="openNoteTemplateModal()" class="text-[10px] font-extrabold hover:underline" style="color: #FF2E88;">Edit Template ✎</button>
+            </div>
+            <div id="note-template-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
           </div>
 
           <input type="text" id="notes-search" oninput="renderNotesList()" placeholder="Cari catatan..." class="w-full wabi-input px-3 py-2 text-xs" />
@@ -1066,7 +1051,7 @@
 
         <section class="lg:col-span-7 wabi-card p-4">
           <div id="note-editor-empty" class="hidden text-center py-12 text-sub text-sm">
-            Pilih catatan atau buat catatan baru.
+            Pilih catatan, buat baru, atau pakai template.
           </div>
 
           <div id="note-editor-body" class="space-y-3">
@@ -1079,7 +1064,8 @@
                 </select>
                 <span id="note-edit-updated" class="text-[11px] text-sub">Tersimpan</span>
               </div>
-              <div class="flex items-center gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="saveActiveNoteAsTemplate()" class="wabi-btn-accent px-2.5 py-1 text-xs font-extrabold">Jadi Template</button>
                 <button onclick="togglePinActiveNote()" id="note-pin-btn" class="wabi-btn-ghost px-2.5 py-1 text-xs font-semibold">Sematkan</button>
                 <button onclick="deleteActiveNote()" class="wabi-btn-ghost px-2.5 py-1 text-xs font-semibold" style="color: #D65A85;">Hapus</button>
               </div>
@@ -1426,16 +1412,6 @@
       <form id="qa-form-agenda" onsubmit="submitQuickAddAgenda(event)" class="space-y-2.5">
         <input type="text" id="qa-agenda-title" required placeholder="Nama agenda atau kegiatan..." class="w-full wabi-input px-3 py-2 text-sm font-medium" />
         <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label for="qa-agenda-start" class="block text-[11px] font-bold text-sub mb-0.5">Mulai</label>
-            <input type="time" id="qa-agenda-start" value="09:00" class="w-full wabi-input px-2.5 py-1.5 text-xs font-semibold" />
-          </div>
-          <div>
-            <label for="qa-agenda-end" class="block text-[11px] font-bold text-sub mb-0.5">Selesai</label>
-            <input type="time" id="qa-agenda-end" value="10:00" class="w-full wabi-input px-2.5 py-1.5 text-xs font-semibold" />
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
           <input type="date" id="qa-agenda-date" class="wabi-input px-2.5 py-2 text-xs font-semibold" />
           <select id="qa-agenda-cat" class="wabi-input px-2.5 py-2 text-xs font-semibold">
             <option value="Pekerjaan">Pekerjaan</option>
@@ -1459,6 +1435,12 @@
 
       <!-- Form Quick Add Catatan -->
       <form id="qa-form-note" onsubmit="submitQuickAddNote(event)" class="hidden space-y-2.5">
+        <div>
+          <label for="qa-note-template" class="block text-[10px] font-bold text-sub mb-0.5">Isi dari Template (Opsional)</label>
+          <select id="qa-note-template" onchange="applyTemplateToQuickAddNote(this.value)" class="w-full wabi-input px-2.5 py-2 text-xs font-semibold">
+            <option value="">— Catatan Kosong —</option>
+          </select>
+        </div>
         <input type="text" id="qa-note-title" required placeholder="Judul catatan..." class="w-full wabi-input px-3 py-2 text-sm font-medium" />
         <select id="qa-note-cat" class="w-full wabi-input px-2.5 py-2 text-xs font-semibold">
           <option value="Pribadi">Pribadi</option>
@@ -1471,16 +1453,76 @@
     </div>
   </div>
 
-  <!-- ================= MODAL KONFIRMASI (PENGGANTI ALERT/CONFIRM) ================= -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-[2px] p-4">
-    <div class="wabi-card w-full max-w-sm p-5 space-y-4 max-h-[85dvh] overflow-y-auto">
-      <div class="space-y-1">
-        <h3 id="confirm-title" class="font-display font-extrabold text-base text-main">Konfirmasi</h3>
-        <p id="confirm-message" class="text-xs font-medium text-sub leading-relaxed"></p>
+  <!-- ================= MODAL KELOLA & EDIT TEMPLATE CATATAN ================= -->
+  <div id="note-template-modal" onclick="if(event.target===this) closeNoteTemplateModal()" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 backdrop-blur-[2px] p-0 sm:p-4">
+    <div class="wabi-card w-full max-w-2xl p-4 sm:p-5 space-y-4 max-h-[92dvh] overflow-y-auto rounded-b-none sm:rounded-b-[18px] safe-bottom">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-display font-extrabold text-base text-main">Kelola &amp; Edit Template Catatan</h3>
+          <p class="text-[11px] font-medium text-sub">Ubah isi bawaan, ceklis, atau buat template catatan sesuai kebutuhan Anda.</p>
+        </div>
+        <button type="button" onclick="closeNoteTemplateModal()" aria-label="Tutup" class="w-8 h-8 rounded-full wabi-surface flex items-center justify-center text-sub hover:text-main text-sm font-bold shrink-0">✕</button>
       </div>
-      <div class="flex items-center justify-end gap-2">
-        <button type="button" onclick="closeConfirmModal()" class="wabi-btn-ghost px-4 py-2 text-xs font-bold">Batal</button>
-        <button type="button" id="confirm-ok-btn" class="wabi-btn-primary px-4 py-2 text-xs font-extrabold">Ya, Lanjutkan</button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <!-- Daftar Template Tersimpan -->
+        <div class="md:col-span-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-main">Daftar Template</span>
+            <button type="button" onclick="startNewTemplateForm()" class="wabi-btn-primary px-2.5 py-1 text-[11px] font-extrabold">+ Baru</button>
+          </div>
+          <div id="tpl-manager-list" class="space-y-2 max-h-[260px] md:max-h-[360px] overflow-y-auto pr-1"></div>
+          <button type="button" onclick="resetDefaultNoteTemplates()" class="wabi-btn-ghost w-full py-1.5 text-[11px] font-bold text-sub">Pulihkan Template Bawaan</button>
+        </div>
+
+        <!-- Form Edit / Buat Template -->
+        <form id="tpl-editor-form" onsubmit="saveNoteTemplateForm(event)" class="md:col-span-7 wabi-surface p-3.5 space-y-2.5">
+          <input type="hidden" id="tpl-edit-id" value="" />
+          <div class="flex items-center justify-between">
+            <h4 id="tpl-editor-heading" class="font-display font-extrabold text-sm text-main">Buat Template Baru</h4>
+            <button type="button" id="tpl-delete-btn" onclick="deleteEditingTemplate()" class="hidden text-[11px] font-extrabold hover:underline" style="color: #FF2E88;">Hapus Template</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <div class="sm:col-span-7">
+              <label for="tpl-name" class="block text-[10px] font-bold text-sub mb-0.5">Nama Template</label>
+              <input type="text" id="tpl-name" required placeholder="Misal: Evaluasi Harian" class="w-full wabi-input px-2.5 py-1.5 text-xs font-semibold" />
+            </div>
+            <div class="sm:col-span-5">
+              <label for="tpl-cat" class="block text-[10px] font-bold text-sub mb-0.5">Kategori</label>
+              <select id="tpl-cat" class="w-full wabi-input px-2.5 py-1.5 text-xs font-semibold">
+                <option value="Pribadi">Pribadi</option>
+                <option value="Pekerjaan">Pekerjaan</option>
+                <option value="Rumah">Rumah</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="tpl-title" class="block text-[10px] font-bold text-sub mb-0.5">Judul Catatan Bawaan</label>
+            <input type="text" id="tpl-title" required placeholder="Judul otomatis saat template dipakai..." class="w-full wabi-input px-2.5 py-1.5 text-xs font-semibold" />
+          </div>
+
+          <div>
+            <label for="tpl-content" class="block text-[10px] font-bold text-sub mb-0.5">Isi Catatan Bawaan</label>
+            <textarea id="tpl-content" rows="4" placeholder="Tulis format atau poin bawaan di sini..." class="w-full wabi-input p-2.5 text-xs leading-relaxed resize-y"></textarea>
+          </div>
+
+          <!-- Ceklis Bawaan Template -->
+          <div class="space-y-1.5 pt-1">
+            <label class="block text-[10px] font-bold text-sub">Daftar Ceklis Bawaan</label>
+            <div id="tpl-editor-checklist" class="space-y-1.5 max-h-32 overflow-y-auto pr-1"></div>
+            <div class="flex gap-1.5">
+              <input type="text" id="tpl-new-check-input" onkeydown="if(event.key==='Enter'){event.preventDefault();addTemplateCheckItem();}" placeholder="Tambah item ceklis bawaan..." class="flex-1 wabi-input px-2.5 py-1.5 text-xs" />
+              <button type="button" onclick="addTemplateCheckItem()" class="wabi-btn-ghost px-3 py-1.5 text-xs font-extrabold">+ Item</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button type="button" id="tpl-apply-now-btn" onclick="applyEditingTemplateNow()" class="hidden wabi-btn-accent px-3 py-2 text-xs font-extrabold">Pakai Template</button>
+            <button type="submit" id="tpl-save-btn" class="wabi-btn-primary px-4 py-2 text-xs font-extrabold">Simpan Template</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -1499,6 +1541,20 @@
       </div>
       <div id="shutdown-modal-stats" class="wabi-surface p-3 space-y-1.5 text-xs text-main text-left"></div>
       <button type="button" onclick="closeShutdownModal()" class="wabi-btn-primary w-full py-2.5 font-display font-extrabold text-sm">Selesai &amp; Istirahat</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL KONFIRMASI ================= -->
+  <div id="confirm-modal" onclick="if(event.target===this) closeConfirmModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-[2px] p-4">
+    <div class="wabi-card w-full max-w-sm p-5 space-y-4">
+      <div class="space-y-1.5">
+        <h3 id="confirm-title" class="font-display font-extrabold text-base text-main">Konfirmasi</h3>
+        <p id="confirm-message" class="text-xs font-medium text-sub leading-relaxed"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeConfirmModal()" class="wabi-btn-ghost px-4 py-2 text-xs font-bold">Batal</button>
+        <button type="button" id="confirm-ok-btn" class="wabi-btn-primary px-4 py-2 text-xs font-extrabold">Ya, Lanjutkan</button>
+      </div>
     </div>
   </div>
 
@@ -2019,6 +2075,9 @@
       if (!Array.isArray(merged.monthlyMilestones)) merged.monthlyMilestones = [];
       if (!Array.isArray(merged.yearlyGoals)) merged.yearlyGoals = [];
       if (!Array.isArray(merged.notes)) merged.notes = [];
+      if (!Array.isArray(merged.noteTemplates) || merged.noteTemplates.length === 0) {
+        merged.noteTemplates = createDefaultNoteTemplates();
+      }
       if (!Array.isArray(merged.brainDump)) merged.brainDump = [];
       if (!Array.isArray(merged.rejectedDump)) merged.rejectedDump = [];
       if (!Array.isArray(merged.habits)) merged.habits = [];
@@ -2168,6 +2227,57 @@
     // =========================================================================
     // STATE APLIKASI & PENYIMPANAN PERMANEN OTOMATIS
     // =========================================================================
+    function createDefaultNoteTemplates() {
+      return [
+        {
+          id: 'tpl_eval',
+          name: 'Evaluasi Harian',
+          category: 'Pribadi',
+          title: 'Evaluasi & Syukur Hari Ini',
+          content: '1. Hal terbaik yang berhasil dilakukan hari ini:\n-\n\n2. Hal yang bisa diperbaiki besok:\n-\n\n3. Hal yang saya syukuri hari ini:\n-',
+          checklist: [
+            'Tinjau agenda yang selesai hari ini',
+            'Tulis 3 prioritas utama untuk besok',
+            'Siapkan perlengkapan sebelum tidur'
+          ]
+        },
+        {
+          id: 'tpl_belanja',
+          name: 'Belanja Rumah',
+          category: 'Rumah',
+          title: 'Daftar Belanja Mingguan',
+          content: 'Catatan stok dapur & kebutuhan rumah pekan ini agar belanja cukup sekali jalan.',
+          checklist: [
+            'Sayuran & buah segar',
+            'Protein & bahan pokok',
+            'Perlengkapan kebersihan rumah'
+          ]
+        },
+        {
+          id: 'tpl_rapat',
+          name: 'Catatan Kerja',
+          category: 'Pekerjaan',
+          title: 'Ringkasan Rapat / Proyek',
+          content: 'Topik Utama:\n-\n\nPoin Keputusan:\n-\n\nKendala & Solusi:\n-',
+          checklist: [
+            'Kirim ringkasan hasil ke tim',
+            'Tentukan tenggat tindak lanjut'
+          ]
+        },
+        {
+          id: 'tpl_target',
+          name: 'Rencana Target',
+          category: 'Pribadi',
+          title: 'Pecah Target Jadi Langkah Kecil',
+          content: 'Tujuan Besar:\n-\n\nKenapa ini penting:\n-\n\nKebiasaan harian 15–30 menit:\n-',
+          checklist: [
+            'Tentukan langkah pertama paling mudah',
+            'Jadwalkan di Buku Agenda'
+          ]
+        }
+      ];
+    }
+
     function createDefaultState() {
       const y = new Date().getFullYear();
       const mKey = TODAY_KEY.slice(0, 7);
@@ -2179,22 +2289,18 @@
           {
             id: 'b_init_1',
             date: TODAY_KEY,
-            start: '08:00',
-            end: '09:30',
             title: 'Kerjakan Tugas Terpenting Pagi Ini',
             category: 'Pekerjaan',
             focus: 'Sangat Tinggi',
             isQ2: true,
             isFrog: true,
             isBuffer: false,
-            note: 'Matikan notifikasi selama 90 menit',
+            note: 'Matikan notifikasi selama fokus',
             done: true
           },
           {
             id: 'b_init_2',
             date: TODAY_KEY,
-            start: '10:00',
-            end: '11:30',
             title: 'Rapi-rapi Rumah & Persiapan Belanja',
             category: 'Rumah',
             focus: 'Sedang',
@@ -2207,9 +2313,7 @@
           {
             id: 'b_init_3',
             date: TODAY_KEY,
-            start: '15:30',
-            end: '16:30',
-            title: 'Waktu Cadangan & Evaluasi Harian',
+            title: 'Ruang Cadangan & Evaluasi Harian',
             category: 'Pekerjaan',
             focus: 'Buffer',
             isQ2: false,
@@ -2221,8 +2325,6 @@
           {
             id: 'b_init_4',
             date: TODAY_KEY,
-            start: '19:30',
-            end: '20:30',
             title: 'Membaca & Pengembangan Diri',
             category: 'Pribadi',
             focus: 'Tinggi',
@@ -2270,6 +2372,7 @@
             checklist: []
           }
         ],
+        noteTemplates: createDefaultNoteTemplates(),
         brainDump: [
           { id: 'bd_1', text: 'Balas pesan penting dari rekan kerja', category: 'Pekerjaan' },
           { id: 'bd_2', text: 'Cek tagihan bulanan rumah', category: 'Rumah' }
@@ -2312,8 +2415,8 @@
     let notesCatFilter = 'Semua';
     let dumpCatFilter = 'Semua';
     let activeNoteId = null;
-
-    // Timer 90 Menit
+    let draftTemplateChecklist = [];
+    let quickAddSelectedTemplateId = '';
     let timerMode = 'focus';
     let timerTotalSec = 90 * 60;
     let timerRemainingSec = 90 * 60;
@@ -2540,6 +2643,7 @@
       closeMoreMenuPopover();
       const dateInput = document.getElementById('qa-agenda-date');
       if (dateInput) dateInput.value = activeDailyDate || TODAY_KEY;
+      populateQuickAddNoteTemplates();
       switchQuickAddType('agenda');
       const modal = document.getElementById('quick-add-modal');
       if (modal) {
@@ -2567,20 +2671,12 @@
     function submitQuickAddAgenda(e) {
       e.preventDefault();
       const title = document.getElementById('qa-agenda-title').value.trim();
-      const start = document.getElementById('qa-agenda-start').value || '09:00';
-      const end = document.getElementById('qa-agenda-end').value || '10:00';
       const date = document.getElementById('qa-agenda-date').value || TODAY_KEY;
       const category = document.getElementById('qa-agenda-cat').value || 'Pekerjaan';
       if (!title) return;
-      if (timeToMinutes(end) <= timeToMinutes(start)) {
-        showToast('Jam selesai harus lebih lambat dari jam mulai.', 'warn');
-        return;
-      }
       state.blocks.push({
         id: 'b_' + Date.now(),
         date,
-        start,
-        end,
         title,
         category,
         focus: 'Sedang',
@@ -2618,6 +2714,12 @@
       const content = document.getElementById('qa-note-content').value.trim();
       const category = document.getElementById('qa-note-cat').value || 'Pribadi';
       if (!title) return;
+      const tpl = quickAddSelectedTemplateId
+        ? (state.noteTemplates || []).find(t => t.id === quickAddSelectedTemplateId)
+        : null;
+      const checklist = tpl && Array.isArray(tpl.checklist)
+        ? tpl.checklist.map((text, idx) => ({ id: `ci_${Date.now()}_${idx}`, text, done: false }))
+        : [];
       const n = {
         id: 'n_' + Date.now(),
         title,
@@ -2625,12 +2727,15 @@
         content,
         pinned: false,
         updatedAt: TODAY_KEY,
-        checklist: []
+        checklist
       };
       state.notes.unshift(n);
       activeNoteId = n.id;
+      quickAddSelectedTemplateId = '';
       document.getElementById('qa-note-title').value = '';
       document.getElementById('qa-note-content').value = '';
+      const tplSel = document.getElementById('qa-note-template');
+      if (tplSel) tplSel.value = '';
       saveState();
       renderNotesTab();
       renderHomeDashboard();
@@ -2813,7 +2918,7 @@
       // 2. Bar Progres Hijau Cerah (#00C853)
       const todayBlocks = state.blocks
         .filter(b => b.date === TODAY_KEY)
-        .sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+        .sort((a, b) => (b.isFrog ? 1 : 0) - (a.isFrog ? 1 : 0));
       const doneTodayCount = todayBlocks.filter(b => b.done).length;
       const dayPct = todayBlocks.length ? Math.round((doneTodayCount / todayBlocks.length) * 100) : 0;
 
@@ -2860,7 +2965,7 @@
                   <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-[#1A1F36]" style="background-color:${catMeta.dot};"></span>
                   <span class="text-sm font-semibold text-main truncate ${b.done ? 'line-through text-sub' : ''}">${escapeHtml(b.title)}</span>
                 </div>
-                <span class="text-xs font-bold text-sub tabular-nums shrink-0">${b.start} – ${b.end}</span>
+                ${getCatBadgeHtml(b.category)}
               </label>`;
           }).join('');
 
@@ -2907,34 +3012,22 @@
       setEl('sleep-caffeine-val', caffeineTime);
       setEl('sleep-winddown-val', windDownTime);
 
-      // Kapasitas Hari Aktif
-      const activeMins = Math.max(60, 1440 - sleepMins);
+      // Ringkasan Progres Hari Aktif (tanpa hitungan jam)
       const dayBlocks = state.blocks.filter(b => b.date === activeDailyDate);
-      let scheduledMins = 0;
-      dayBlocks.forEach(b => {
-        const diff = timeToMinutes(b.end) - timeToMinutes(b.start);
-        if (diff > 0) scheduledMins += diff;
-      });
-
-      const pct = Math.min(100, Math.round((scheduledMins / activeMins) * 100));
+      const dayDoneCount = dayBlocks.filter(b => b.done).length;
       const badge = document.getElementById('capacity-percent-badge');
       const warn = document.getElementById('capacity-warning');
-
-      if (badge) badge.textContent = `Terisi ${pct}%`;
-      if (warn) warn.classList.toggle('hidden', pct <= 85);
-
-      // Sebaran Kategori Hari Aktif
-      const counts = { Rumah: 0, Pekerjaan: 0, Pribadi: 0 };
-      dayBlocks.forEach(b => { if (counts[b.category] !== undefined) counts[b.category]++; });
-      setEl('sum-rumah', counts.Rumah);
-      setEl('sum-pekerjaan', counts.Pekerjaan);
-      setEl('sum-pribadi', counts.Pribadi);
-
-      renderHomeDashboard();
+      if (badge) {
+        badge.textContent = `${dayDoneCount}/${dayBlocks.length} Selesai`;
+      }
+      if (warn) {
+        const unfinishedCount = dayBlocks.filter(b => !b.done).length;
+        warn.classList.toggle('hidden', unfinishedCount < 9);
+      }
     }
 
     // =========================================================================
-    // TAB 1A: HARIAN
+    // TAB 1A: AGENDA HARIAN & PRIORITAS UTAMA PAGI (EAT THAT FROG)
     // =========================================================================
     function changeDailyDate(delta) {
       activeDailyDate = addDays(activeDailyDate, delta);
@@ -2959,60 +3052,75 @@
     }
 
     function renderDailyView() {
-      document.getElementById('daily-date-picker').value = activeDailyDate;
-      if (!document.getElementById('block-edit-id').value) {
-        document.getElementById('block-date').value = activeDailyDate;
-      }
+      const picker = document.getElementById('daily-date-picker');
+      if (picker) picker.value = activeDailyDate;
+
+      const editId = document.getElementById('block-edit-id')?.value || '';
+      const formDate = document.getElementById('block-date');
+      if (formDate && !editId) formDate.value = activeDailyDate;
+
+      const dayBlocks = state.blocks.filter(b => b.date === activeDailyDate);
+      const setCount = (id, cat) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = dayBlocks.filter(b => b.category === cat).length;
+      };
+      setCount('sum-pekerjaan', 'Pekerjaan');
+      setCount('sum-rumah', 'Rumah');
+      setCount('sum-pribadi', 'Pribadi');
+
       renderFrog();
       renderDailyBlocks();
       updateHeaderAndSleep();
+      renderHomeDashboard();
     }
 
     function renderFrog() {
       const frog = state.frogs[activeDailyDate] || { text: '', done: false };
-      document.getElementById('frog-input').value = frog.text || '';
-      document.getElementById('frog-checkbox').checked = !!frog.done;
+      const inp = document.getElementById('frog-input');
+      const cb = document.getElementById('frog-checkbox');
       const badge = document.getElementById('frog-status-badge');
-      if (frog.done) {
-        badge.textContent = 'Selesai';
-        badge.style.backgroundColor = '#00C853';
-        badge.style.color = '#FFFFFF';
-        badge.style.borderColor = '#1A1F36';
-      } else {
-        badge.textContent = 'Belum Selesai';
-        badge.style.backgroundColor = '#FFD600';
-        badge.style.color = '#1A1F36';
-        badge.style.borderColor = '#1A1F36';
+
+      if (inp) {
+        inp.value = frog.text || '';
+        inp.classList.toggle('line-through', !!frog.done);
+        inp.classList.toggle('opacity-65', !!frog.done);
+      }
+      if (cb) cb.checked = !!frog.done;
+      if (badge) {
+        badge.textContent = frog.done ? 'Tuntas' : 'Belum Selesai';
+        badge.style.backgroundColor = frog.done ? '#00C853' : '#FFD600';
+        badge.style.color = frog.done ? '#FFFFFF' : '#1A1F36';
       }
     }
 
     function saveFrogText() {
-      if (!state.frogs[activeDailyDate]) state.frogs[activeDailyDate] = { text: '', done: false };
-      state.frogs[activeDailyDate].text = document.getElementById('frog-input').value;
+      const text = document.getElementById('frog-input')?.value || '';
+      if (!state.frogs[activeDailyDate]) {
+        state.frogs[activeDailyDate] = { text: '', done: false };
+      }
+      state.frogs[activeDailyDate].text = text;
       saveState();
+      populateTimerTaskSelect();
     }
 
     function toggleFrogDone() {
-      if (!state.frogs[activeDailyDate]) state.frogs[activeDailyDate] = { text: '', done: false };
-      state.frogs[activeDailyDate].done = document.getElementById('frog-checkbox').checked;
+      const checked = !!document.getElementById('frog-checkbox')?.checked;
+      if (!state.frogs[activeDailyDate]) {
+        state.frogs[activeDailyDate] = { text: document.getElementById('frog-input')?.value || '', done: false };
+      }
+      state.frogs[activeDailyDate].done = checked;
       saveState();
       renderFrog();
-      if (state.frogs[activeDailyDate].done) showToast('Prioritas utama selesai!', 'success');
+      if (currentMainTab === 'progress') renderProgressTab();
+      if (checked) showToast('Mantap! Prioritas utama pagi tuntas!', 'success');
     }
 
     function sendFrogToTimer() {
       switchMainTab('timer');
-      populateTimerTaskSelect();
-      document.getElementById('timer-task-select').value = 'FROG';
       setTimerPreset(90, 'focus');
-      showToast('Timer siap untuk tugas utama!');
-    }
-
-    function checkDanielPinkTip() {
-      const startM = timeToMinutes(document.getElementById('block-start').value);
-      const focus = document.getElementById('block-focus').value;
-      const tip = document.getElementById('daniel-pink-tip');
-      tip.classList.toggle('hidden', !(focus === 'Sangat Tinggi' && startM >= 780 && startM < 900));
+      const sel = document.getElementById('timer-task-select');
+      if (sel) sel.value = 'FROG';
+      showToast('Timer 90 menit siap untuk Prioritas Utama Pagi!', 'success');
     }
 
     function handleBlockSubmit(e) {
@@ -3020,41 +3128,53 @@
       const editId = document.getElementById('block-edit-id').value;
       const title = document.getElementById('block-title').value.trim();
       const date = document.getElementById('block-date').value || activeDailyDate;
-      const start = document.getElementById('block-start').value;
-      const end = document.getElementById('block-end').value;
-      const category = document.getElementById('block-category').value;
-      const focus = document.getElementById('block-focus').value;
+      const category = document.getElementById('block-category').value || 'Pekerjaan';
+      const focus = document.getElementById('block-focus').value || 'Sedang';
       const note = document.getElementById('block-note').value.trim();
       const isQ2 = document.getElementById('flag-q2').checked;
       const isFrog = document.getElementById('flag-frog').checked;
       const isBuffer = document.getElementById('flag-buffer').checked || focus === 'Buffer';
 
-      if (timeToMinutes(end) <= timeToMinutes(start)) {
-        showToast('Jam selesai harus lebih lambat dari jam mulai.', 'warn');
-        return;
-      }
+      if (!title) return;
 
       if (editId) {
         const idx = state.blocks.findIndex(b => b.id === editId);
         if (idx !== -1) {
-          state.blocks[idx] = { ...state.blocks[idx], title, date, start, end, category, focus, note, isQ2, isFrog, isBuffer };
+          state.blocks[idx] = {
+            ...state.blocks[idx],
+            date,
+            title,
+            category,
+            focus,
+            note,
+            isQ2,
+            isFrog,
+            isBuffer
+          };
           showToast('Agenda diperbarui!', 'success');
         }
-        cancelEditBlock();
       } else {
-        state.blocks.push({ id: 'b_' + Date.now(), title, date, start, end, category, focus, note, isQ2, isFrog, isBuffer, done: false });
-        document.getElementById('block-title').value = '';
-        document.getElementById('block-note').value = '';
-        document.getElementById('flag-q2').checked = false;
-        document.getElementById('flag-frog').checked = false;
-        document.getElementById('flag-buffer').checked = false;
-        showToast('Agenda ditambahkan!', 'success');
+        state.blocks.push({
+          id: 'b_' + Date.now(),
+          date,
+          title,
+          category,
+          focus,
+          note,
+          isQ2,
+          isFrog,
+          isBuffer,
+          done: false
+        });
+        showToast('Agenda baru ditambahkan!', 'success');
       }
 
       if (isFrog) {
-        state.frogs[date] = { text: title, done: false };
+        state.frogs[date] = { text: title, done: !!(state.frogs[date] && state.frogs[date].done) };
       }
+
       activeDailyDate = date;
+      cancelEditBlock();
       sortSaveAndRefreshAgenda();
     }
 
@@ -3062,20 +3182,18 @@
       const b = state.blocks.find(x => x.id === id);
       if (!b) return;
       document.getElementById('block-edit-id').value = b.id;
-      document.getElementById('block-title').value = b.title;
-      document.getElementById('block-date').value = b.date;
-      document.getElementById('block-start').value = b.start;
-      document.getElementById('block-end').value = b.end;
-      document.getElementById('block-category').value = b.category;
-      document.getElementById('block-focus').value = b.focus;
+      document.getElementById('block-title').value = b.title || '';
+      document.getElementById('block-date').value = b.date || activeDailyDate;
+      document.getElementById('block-category').value = b.category || 'Pekerjaan';
+      document.getElementById('block-focus').value = b.focus || 'Sedang';
       document.getElementById('block-note').value = b.note || '';
       document.getElementById('flag-q2').checked = !!b.isQ2;
       document.getElementById('flag-frog').checked = !!b.isFrog;
       document.getElementById('flag-buffer').checked = !!b.isBuffer;
-      document.getElementById('block-submit-btn').textContent = 'Simpan';
+      document.getElementById('block-submit-btn').textContent = 'Simpan Perubahan';
       document.getElementById('block-cancel-edit').classList.remove('hidden');
-      checkDanielPinkTip();
-      document.getElementById('block-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('block-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('block-title')?.focus();
     }
 
     function cancelEditBlock() {
@@ -3083,9 +3201,12 @@
       document.getElementById('block-title').value = '';
       document.getElementById('block-note').value = '';
       document.getElementById('block-date').value = activeDailyDate;
+      document.getElementById('block-focus').value = 'Sedang';
+      document.getElementById('flag-q2').checked = false;
+      document.getElementById('flag-frog').checked = false;
+      document.getElementById('flag-buffer').checked = false;
       document.getElementById('block-submit-btn').textContent = '+ Tambah Agenda';
       document.getElementById('block-cancel-edit').classList.add('hidden');
-      document.getElementById('daniel-pink-tip').classList.add('hidden');
     }
 
     function toggleBlockDone(id) {
@@ -3112,29 +3233,8 @@
       showToast('Agenda dihapus.');
     }
 
-    function shiftBlock(id, deltaMins) {
-      const b = state.blocks.find(x => x.id === id);
-      if (!b) return;
-      b.start = minutesToTime(timeToMinutes(b.start) + deltaMins);
-      b.end = minutesToTime(timeToMinutes(b.end) + deltaMins);
-      sortSaveAndRefreshAgenda();
-      showToast(`Digeser +${deltaMins} menit.`);
-    }
-
-    function moveBlockToBuffer(id) {
-      const b = state.blocks.find(x => x.id === id);
-      if (!b) return;
-      const buf = state.blocks.find(x => x.date === b.date && (x.isBuffer || x.focus === 'Buffer') && x.id !== id);
-      const dur = Math.max(30, timeToMinutes(b.end) - timeToMinutes(b.start));
-      const targetStart = buf ? buf.start : '15:30';
-      b.start = targetStart;
-      b.end = minutesToTime(timeToMinutes(targetStart) + dur);
-      sortSaveAndRefreshAgenda();
-      showToast(`Dipindahkan ke jam cadangan (${targetStart}).`);
-    }
-
     function sortSaveAndRefreshAgenda() {
-      state.blocks.sort((a, b) => a.date.localeCompare(b.date) || timeToMinutes(a.start) - timeToMinutes(b.start));
+      state.blocks.sort((a, b) => a.date.localeCompare(b.date) || (b.isFrog ? 1 : 0) - (a.isFrog ? 1 : 0));
       saveState();
       renderDailyView();
       if (currentMainTab === 'progress') renderProgressTab();
@@ -3152,8 +3252,6 @@
       }
 
       container.innerHTML = list.map(b => {
-        const startM = timeToMinutes(b.start);
-        const isPinkWarn = b.focus === 'Sangat Tinggi' && startM >= 780 && startM < 900 && !b.done;
         return `
           <div class="wabi-surface p-3 transition ${b.done ? 'opacity-60' : ''}">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -3161,20 +3259,18 @@
                 <input type="checkbox" ${b.done ? 'checked' : ''} onchange="toggleBlockDone('${b.id}')" class="wabi-checkbox mt-0.5" />
                 <div>
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="text-xs font-semibold text-sub tabular-nums">${b.start} – ${b.end}</span>
                     ${getCatBadgeHtml(b.category)}
+                    ${b.focus ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full wabi-surface text-sub">${escapeHtml(b.focus)}</span>` : ''}
                     ${b.isQ2 ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-[#1A1F36] bg-[#FF2E88] text-white">Penting</span>' : ''}
+                    ${b.isFrog ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-[#1A1F36] bg-[#FF6D00] text-white">Prioritas Pagi</span>' : ''}
                     ${b.isBuffer ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-[#1A1F36] bg-[#FFD600] text-[#1A1F36]">Cadangan</span>' : ''}
                   </div>
                   <p class="text-sm font-semibold text-main mt-1 ${b.done ? 'line-through text-sub' : ''}">${escapeHtml(b.title)}</p>
                   ${b.note ? `<p class="text-xs text-sub mt-0.5">${escapeHtml(b.note)}</p>` : ''}
-                  ${isPinkWarn ? `<p class="text-[11px] font-bold mt-1" style="color:#FF6D00;">Saran: Tugas berat lebih nyaman di pagi hari.</p>` : ''}
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1 pl-7 sm:pl-0 shrink-0">
-                <button onclick="shiftBlock('${b.id}', 30)" class="wabi-btn-ghost px-2 py-1 text-[11px] font-semibold">+30m</button>
-                <button onclick="moveBlockToBuffer('${b.id}')" class="wabi-btn-ghost px-2 py-1 text-[11px] font-semibold">Cadangan</button>
-                <button onclick="editBlock('${b.id}')" class="wabi-btn-ghost px-2 py-1 text-[11px] font-semibold">Ubah</button>
+                <button onclick="editBlock('${b.id}')" class="wabi-btn-ghost px-2.5 py-1 text-[11px] font-semibold">Ubah</button>
                 <button onclick="deleteBlock('${b.id}')" class="wabi-btn-ghost px-2 py-1 text-[11px] font-extrabold" style="color:#FF2E88;">✕</button>
               </div>
             </div>
@@ -3183,27 +3279,24 @@
     }
 
     function loadBalancedSchedule() {
-      openConfirmModal('Muat Contoh Jadwal?', `Mengisi contoh jadwal seimbang untuk tanggal ${activeDailyDate}.`, () => {
+      openConfirmModal('Muat Contoh Agenda?', `Mengisi contoh daftar agenda seimbang untuk tanggal ${activeDailyDate}.`, () => {
         state.blocks = state.blocks.filter(b => b.date !== activeDailyDate);
         const d = activeDailyDate;
         const tpl = [
-          { start: '05:30', end: '07:30', title: 'Rutinitas Pagi & Sarapan', category: 'Pribadi', focus: 'Istirahat', isQ2: false, isFrog: false, isBuffer: false, note: 'Sinar matahari pagi 10–15 menit' },
-          { start: '08:00', end: '09:30', title: 'Tugas Terpenting Hari Ini', category: 'Pekerjaan', focus: 'Sangat Tinggi', isQ2: true, isFrog: true, isBuffer: false, note: 'Fokus penuh 90 menit' },
-          { start: '09:30', end: '09:45', title: 'Jeda Istirahat Tanpa Layar', category: 'Pribadi', focus: 'Istirahat', isQ2: false, isFrog: false, isBuffer: false, note: 'Minum air & peregangan' },
-          { start: '09:45', end: '11:15', title: 'Pekerjaan Utama & Proyek Penting', category: 'Pekerjaan', focus: 'Tinggi', isQ2: true, isFrog: false, isBuffer: false, note: '' },
-          { start: '11:15', end: '12:00', title: 'Balas Pesan & Admin Ringan', category: 'Pekerjaan', focus: 'Sedang', isQ2: false, isFrog: false, isBuffer: false, note: '' },
-          { start: '12:00', end: '13:00', title: 'Istirahat & Makan Siang', category: 'Pribadi', focus: 'Istirahat', isQ2: false, isFrog: false, isBuffer: false, note: '' },
-          { start: '13:00', end: '14:30', title: 'Rapat & Koordinasi Harian', category: 'Pekerjaan', focus: 'Sedang', isQ2: false, isFrog: false, isBuffer: false, note: '' },
-          { start: '14:45', end: '16:30', title: 'Selesaikan Sisa & Waktu Cadangan', category: 'Pekerjaan', focus: 'Buffer', isQ2: false, isFrog: false, isBuffer: true, note: 'Pengaman untuk urusan mendadak' },
-          { start: '16:30', end: '17:00', title: 'Penutup Kerja & Rencana Besok', category: 'Pekerjaan', focus: 'Sedang', isQ2: false, isFrog: false, isBuffer: false, note: '' },
-          { start: '17:30', end: '19:00', title: 'Urusan Rumah & Waktu Keluarga', category: 'Rumah', focus: 'Sedang', isQ2: false, isFrog: false, isBuffer: false, note: '' },
-          { start: '19:30', end: '20:45', title: 'Belajar / Pengembangan Diri', category: 'Pribadi', focus: 'Tinggi', isQ2: true, isFrog: false, isBuffer: false, note: '' },
-          { start: '20:45', end: '22:00', title: 'Persiapan Tidur (Tanpa Layar)', category: 'Pribadi', focus: 'Istirahat', isQ2: false, isFrog: false, isBuffer: false, note: '' }
+          { title: 'Rutinitas Pagi & Sarapan', category: 'Pribadi', focus: 'Istirahat', isQ2: false, isFrog: false, isBuffer: false, note: 'Sinar matahari pagi 10–15 menit' },
+          { title: 'Tugas Terpenting Hari Ini', category: 'Pekerjaan', focus: 'Sangat Tinggi', isQ2: true, isFrog: true, isBuffer: false, note: 'Fokus penuh tanpa gangguan' },
+          { title: 'Pekerjaan Utama & Proyek Penting', category: 'Pekerjaan', focus: 'Tinggi', isQ2: true, isFrog: false, isBuffer: false, note: '' },
+          { title: 'Balas Pesan & Admin Ringan', category: 'Pekerjaan', focus: 'Sedang', isQ2: false, isFrog: false, isBuffer: false, note: '' },
+          { title: 'Rapat & Koordinasi Harian', category: 'Pekerjaan', focus: 'Sedang', isQ2: false, isFrog: false, isBuffer: false, note: '' },
+          { title: 'Selesaikan Sisa & Ruang Cadangan', category: 'Pekerjaan', focus: 'Buffer', isQ2: false, isFrog: false, isBuffer: true, note: 'Pengaman untuk urusan mendadak' },
+          { title: 'Urusan Rumah & Waktu Keluarga', category: 'Rumah', focus: 'Sedang', isQ2: false, isFrog: false, isBuffer: false, note: '' },
+          { title: 'Belajar / Pengembangan Diri', category: 'Pribadi', focus: 'Tinggi', isQ2: true, isFrog: false, isBuffer: false, note: '' },
+          { title: 'Persiapan Tidur (Tanpa Layar)', category: 'Pribadi', focus: 'Istirahat', isQ2: false, isFrog: false, isBuffer: false, note: '' }
         ];
         tpl.forEach((t, i) => state.blocks.push({ id: `tpl_${Date.now()}_${i}`, date: d, ...t, done: false }));
         state.frogs[d] = { text: 'Tugas Terpenting Hari Ini', done: false };
         sortSaveAndRefreshAgenda();
-        showToast('Contoh jadwal dimuat!', 'success');
+        showToast('Contoh agenda dimuat!', 'success');
       });
     }
 
@@ -3264,7 +3357,7 @@
                 ${dayBlocks.length === 0 ? `<p class="text-[11px] text-sub/60">Kosong</p>` : dayBlocks.map(b => `
                   <div class="p-1.5 rounded-lg border border-soft text-[11px] flex items-start gap-1.5 ${b.done ? 'opacity-55' : ''}">
                     <input type="checkbox" ${b.done ? 'checked' : ''} onchange="toggleBlockDone('${b.id}')" class="wabi-checkbox !w-3.5 !h-3.5 mt-0.5" />
-                    <span onclick="openDateInDaily('${dKey}')" class="cursor-pointer leading-tight text-main ${b.done ? 'line-through text-sub' : ''}">${b.start} ${escapeHtml(b.title)}</span>
+                    <span onclick="openDateInDaily('${dKey}')" class="cursor-pointer leading-tight text-main ${b.done ? 'line-through text-sub' : ''}">${escapeHtml(b.title)}</span>
                   </div>`).join('')}
               </div>
             </div>
@@ -3399,7 +3492,7 @@
           <div class="wabi-surface p-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-xs font-semibold text-main truncate ${b.done ? 'line-through text-sub' : ''}">${escapeHtml(b.title)}</p>
-              <p class="text-[10px] text-sub">${b.start} – ${b.end}</p>
+              ${b.focus ? `<p class="text-[10px] text-sub">${escapeHtml(b.focus)}</p>` : ''}
             </div>
             ${getCatBadgeHtml(b.category)}
           </div>`).join('');
@@ -3413,13 +3506,11 @@
     function quickAddMonthlyAgenda(e) {
       e.preventDefault();
       const title = document.getElementById('monthly-quick-title').value.trim();
-      const start = document.getElementById('monthly-quick-time').value || '09:00';
-      const end = minutesToTime(timeToMinutes(start) + 60);
       const category = document.getElementById('monthly-quick-cat').value;
       if (!title) return;
-      state.blocks.push({ id: 'b_' + Date.now(), date: activeMonthlySelectedDate, start, end, title, category, focus: 'Sedang', isQ2: false, isFrog: false, isBuffer: false, note: '', done: false });
+      state.blocks.push({ id: 'b_' + Date.now(), date: activeMonthlySelectedDate, title, category, focus: 'Sedang', isQ2: false, isFrog: false, isBuffer: false, note: '', done: false });
       document.getElementById('monthly-quick-title').value = '';
-      state.blocks.sort((a, b) => a.date.localeCompare(b.date) || timeToMinutes(a.start) - timeToMinutes(b.start));
+      state.blocks.sort((a, b) => a.date.localeCompare(b.date) || (b.isFrog ? 1 : 0) - (a.isFrog ? 1 : 0));
       saveState();
       renderMonthlyView();
       updateHeaderAndSleep();
@@ -3655,7 +3746,7 @@
               <input type="checkbox" ${b.done ? 'checked' : ''} onchange="toggleBlockDone('${b.id}')" class="wabi-checkbox" />
               <span class="text-xs font-semibold text-main truncate ${b.done ? 'line-through text-sub' : ''}">${escapeHtml(b.title)}</span>
             </div>
-            <span class="text-[10px] text-sub tabular-nums shrink-0">${b.start}</span>
+            ${getCatBadgeHtml(b.category)}
           </label>`).join('');
       }
 
@@ -3882,9 +3973,9 @@
             state.blocks = state.blocks.filter(b => b.date !== dKey);
             const isToday = dKey === TODAY_KEY;
             state.blocks.push(
-              { id: `sim_${dKey}_1`, date: dKey, start: '08:00', end: '09:30', title: 'Fokus Pagi (Prioritas Utama)', category: 'Pekerjaan', focus: 'Sangat Tinggi', isQ2: true, isFrog: true, isBuffer: false, note: '', done: true },
-              { id: `sim_${dKey}_2`, date: dKey, start: '11:00', end: '12:00', title: 'Bereskan Urusan Rumah', category: 'Rumah', focus: 'Sedang', isQ2: false, isFrog: false, isBuffer: false, note: '', done: true },
-              { id: `sim_${dKey}_3`, date: dKey, start: '19:30', end: '20:30', title: 'Belajar & Membaca 30 Menit', category: 'Pribadi', focus: 'Tinggi', isQ2: true, isFrog: false, isBuffer: false, note: '', done: !isToday }
+              { id: `sim_${dKey}_1`, date: dKey, title: 'Fokus Pagi (Prioritas Utama)', category: 'Pekerjaan', focus: 'Sangat Tinggi', isQ2: true, isFrog: true, isBuffer: false, note: '', done: true },
+              { id: `sim_${dKey}_2`, date: dKey, title: 'Bereskan Urusan Rumah', category: 'Rumah', focus: 'Sedang', isQ2: false, isFrog: false, isBuffer: false, note: '', done: true },
+              { id: `sim_${dKey}_3`, date: dKey, title: 'Belajar & Membaca 30 Menit', category: 'Pribadi', focus: 'Tinggi', isQ2: true, isFrog: false, isBuffer: false, note: '', done: !isToday }
             );
           }
           activeProgressDate = TODAY_KEY;
@@ -3896,7 +3987,7 @@
     }
 
     // =========================================================================
-    // TAB 3: BUKU CATATAN
+    // TAB 3: BUKU CATATAN & TEMPLATE CATATAN (BISA DIEDIT)
     // =========================================================================
     function setNotesCatFilter(cat) {
       notesCatFilter = cat;
@@ -3905,16 +3996,57 @@
     }
 
     function renderNotesTab() {
+      if (!Array.isArray(state.noteTemplates) || state.noteTemplates.length === 0) {
+        state.noteTemplates = createDefaultNoteTemplates();
+      }
       if (!activeNoteId && state.notes.length > 0) {
         activeNoteId = state.notes[0].id;
       }
+      renderNoteTemplateChips();
       renderNotesList();
       renderActiveNoteEditor();
     }
 
+    function createNewNote() {
+      const cat = notesCatFilter !== 'Semua' ? notesCatFilter : 'Pribadi';
+      const newNote = {
+        id: 'n_' + Date.now(),
+        title: 'Catatan Baru',
+        category: cat,
+        content: '',
+        pinned: false,
+        updatedAt: TODAY_KEY,
+        checklist: []
+      };
+      state.notes.unshift(newNote);
+      activeNoteId = newNote.id;
+      saveState();
+      renderNotesTab();
+      renderHomeDashboard();
+      const titleInput = document.getElementById('note-edit-title');
+      if (titleInput) {
+        titleInput.focus();
+        titleInput.select();
+      }
+      if (window.innerWidth < 1024) {
+        const editorEl = document.getElementById('note-editor-body');
+        if (editorEl) editorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function selectNote(id) {
+      activeNoteId = id;
+      renderNotesList();
+      renderActiveNoteEditor();
+      if (window.innerWidth < 1024) {
+        const editorEl = document.getElementById('note-editor-body');
+        if (editorEl) editorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
     function renderNotesList() {
-      const badge = document.getElementById('badge-notes-count');
-      if (badge) badge.textContent = state.notes.length;
+      const countBadge = document.getElementById('badge-notes-count');
+      if (countBadge) countBadge.textContent = state.notes.length;
 
       const q = (document.getElementById('notes-search')?.value || '').trim().toLowerCase();
       let list = [...state.notes];
@@ -3925,25 +4057,36 @@
           (n.content || '').toLowerCase().includes(q)
         );
       }
+
       list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 
-      const c = document.getElementById('notes-list');
-      if (!c) return;
-
+      const wrap = document.getElementById('notes-list');
+      if (!wrap) return;
       if (list.length === 0) {
-        c.innerHTML = `<p class="text-xs text-sub text-center py-6">Tidak ada catatan ditemukan.</p>`;
+        wrap.innerHTML = `<p class="text-xs text-sub text-center py-6">Belum ada catatan yang cocok.</p>`;
         return;
       }
 
-      c.innerHTML = list.map(n => `
-        <button onclick="selectNote('${n.id}')" class="wabi-surface w-full text-left p-3 transition" style="${n.id === activeNoteId ? 'border-color:#4A3B36; background-color: var(--primary-soft);' : ''}">
-          <div class="flex items-center justify-between gap-1 mb-1">
-            ${getCatBadgeHtml(n.category)}
-            ${n.pinned ? '<span class="text-[10px] font-bold" style="color:#E07E26;">Disematkan</span>' : ''}
-          </div>
-          <p class="text-sm font-semibold text-main truncate">${escapeHtml(n.title || 'Tanpa Judul')}</p>
-          <p class="text-[11px] text-sub truncate mt-0.5">${escapeHtml(n.content || 'Kosong...')}</p>
-        </button>`).join('');
+      wrap.innerHTML = list.map(n => {
+        const isActive = n.id === activeNoteId;
+        const doneCk = (n.checklist || []).filter(c => c.done).length;
+        const totalCk = (n.checklist || []).length;
+        return `
+          <button onclick="selectNote('${n.id}')" class="w-full text-left wabi-surface p-3 space-y-1 transition" style="${isActive ? 'border-color:#1A1F36; border-width:2px; background-color: var(--primary-soft);' : ''}">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                ${n.pinned ? '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-[#FFD600] text-[#1A1F36] border border-[#1A1F36]">Pin</span>' : ''}
+                <p class="text-xs font-extrabold text-main truncate">${escapeHtml(n.title || 'Tanpa Judul')}</p>
+              </div>
+              ${getCatBadgeHtml(n.category)}
+            </div>
+            <p class="text-[11px] text-sub truncate">${escapeHtml(n.content || 'Belum ada isi catatan...')}</p>
+            <div class="flex items-center justify-between text-[10px] text-sub pt-0.5">
+              <span>${escapeHtml(n.updatedAt || TODAY_KEY)}</span>
+              ${totalCk > 0 ? `<span>Ceklis: ${doneCk}/${totalCk}</span>` : ''}
+            </div>
+          </button>`;
+      }).join('');
     }
 
     function renderActiveNoteEditor() {
@@ -3961,73 +4104,37 @@
       emptyEl.classList.add('hidden');
       bodyEl.classList.remove('hidden');
 
-      const catEl = document.getElementById('note-edit-cat');
-      const titleEl = document.getElementById('note-edit-title');
-      const contentEl = document.getElementById('note-edit-content');
-      const updatedEl = document.getElementById('note-edit-updated');
+      document.getElementById('note-edit-cat').value = note.category || 'Pribadi';
+      document.getElementById('note-edit-updated').textContent = `Diperbarui: ${note.updatedAt || TODAY_KEY}`;
+      document.getElementById('note-edit-title').value = note.title || '';
+      document.getElementById('note-edit-content').value = note.content || '';
       const pinBtn = document.getElementById('note-pin-btn');
-      const checkWrap = document.getElementById('note-checklist-items');
+      if (pinBtn) pinBtn.textContent = note.pinned ? 'Lepas Semat' : 'Sematkan';
 
-      if (catEl) catEl.value = note.category || 'Pribadi';
-      if (titleEl) titleEl.value = note.title || '';
-      if (contentEl) contentEl.value = note.content || '';
-      if (updatedEl) updatedEl.textContent = note.updatedAt ? `Diperbarui ${note.updatedAt}` : 'Tersimpan';
-      if (pinBtn) pinBtn.textContent = note.pinned ? 'Lepas Sematan' : 'Sematkan';
-
-      if (checkWrap) {
-        const items = Array.isArray(note.checklist) ? note.checklist : [];
-        if (items.length === 0) {
-          checkWrap.innerHTML = `<p class="text-[11px] text-sub">Belum ada item ceklis.</p>`;
-        } else {
-          checkWrap.innerHTML = items.map(ci => `
-            <div class="flex items-center justify-between gap-2 py-1">
-              <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
-                <input type="checkbox" ${ci.done ? 'checked' : ''} onchange="toggleNoteCheckItem('${ci.id}')" class="wabi-checkbox !w-4 !h-4" />
-                <span class="text-xs font-medium text-main truncate ${ci.done ? 'line-through text-sub' : ''}">${escapeHtml(ci.text)}</span>
-              </label>
-              <button type="button" onclick="deleteNoteCheckItem('${ci.id}')" class="text-xs text-sub hover:text-main px-1">✕</button>
-            </div>`).join('');
-        }
-      }
-    }
-
-    function createNewNote() {
-      const n = {
-        id: 'n_' + Date.now(),
-        title: 'Catatan Baru',
-        category: notesCatFilter !== 'Semua' ? notesCatFilter : 'Pribadi',
-        content: '',
-        pinned: false,
-        updatedAt: TODAY_KEY,
-        checklist: []
-      };
-      state.notes.unshift(n);
-      activeNoteId = n.id;
-      saveState();
-      renderNotesTab();
-      renderHomeDashboard();
-      document.getElementById('note-edit-title').focus();
-    }
-
-    function selectNote(id) {
-      activeNoteId = id;
-      renderNotesList();
-      renderActiveNoteEditor();
-      // Pada layar HP, gulir otomatis ke editor agar pengguna langsung melihat isi catatan
-      if (window.innerWidth < 1024) {
-        const editorEl = document.getElementById('note-editor-body');
-        if (editorEl) editorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const ckWrap = document.getElementById('note-checklist-items');
+      const items = Array.isArray(note.checklist) ? note.checklist : [];
+      if (items.length === 0) {
+        ckWrap.innerHTML = `<p class="text-[11px] text-sub">Belum ada item ceklis.</p>`;
+      } else {
+        ckWrap.innerHTML = items.map(ci => `
+          <div class="flex items-center justify-between gap-2 py-1">
+            <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" ${ci.done ? 'checked' : ''} onchange="toggleNoteCheckItem('${ci.id}')" class="wabi-checkbox !w-4 !h-4" />
+              <span class="text-xs font-medium text-main truncate ${ci.done ? 'line-through text-sub' : ''}">${escapeHtml(ci.text)}</span>
+            </label>
+            <button type="button" onclick="deleteNoteCheckItem('${ci.id}')" class="text-xs text-sub hover:text-main px-1">✕</button>
+          </div>`).join('');
       }
     }
 
     function autoSaveActiveNote() {
       const note = state.notes.find(n => n.id === activeNoteId);
       if (!note) return;
-      note.category = document.getElementById('note-edit-cat').value;
+      note.category = document.getElementById('note-edit-cat').value || 'Pribadi';
       note.title = document.getElementById('note-edit-title').value;
       note.content = document.getElementById('note-edit-content').value;
       note.updatedAt = TODAY_KEY;
-      document.getElementById('note-edit-updated').textContent = 'Tersimpan otomatis';
+      document.getElementById('note-edit-updated').textContent = 'Tersimpan';
       saveState();
       renderNotesList();
     }
@@ -4037,18 +4144,315 @@
       if (!note) return;
       note.pinned = !note.pinned;
       saveState();
-      renderNotesTab();
+      renderNotesList();
+      renderActiveNoteEditor();
+      showToast(note.pinned ? 'Catatan disematkan!' : 'Sematan dilepas.');
     }
 
     function deleteActiveNote() {
-      if (!activeNoteId) return;
-      openConfirmModal('Hapus Catatan?', 'Catatan yang dipilih akan dihapus permanen.', () => {
+      const note = state.notes.find(n => n.id === activeNoteId);
+      if (!note) return;
+      openConfirmModal('Hapus Catatan?', `Catatan "${note.title || 'Tanpa Judul'}" akan dihapus permanen.`, () => {
         state.notes = state.notes.filter(n => n.id !== activeNoteId);
         activeNoteId = state.notes.length > 0 ? state.notes[0].id : null;
         saveState();
         renderNotesTab();
         renderHomeDashboard();
         showToast('Catatan dihapus.');
+      });
+    }
+
+    function renderNoteTemplateChips() {
+      const wrap = document.getElementById('note-template-chips');
+      if (!wrap) return;
+      const list = Array.isArray(state.noteTemplates) ? state.noteTemplates : [];
+      if (list.length === 0) {
+        wrap.innerHTML = `<button onclick="openNoteTemplateModal()" class="text-[11px] font-bold text-sub hover:text-main">+ Buat template pertama</button>`;
+        return;
+      }
+      wrap.innerHTML = list.map(tpl => {
+        const m = CAT_META[tpl.category] || CAT_META['Pribadi'];
+        return `
+          <button onclick="createNoteFromTemplate('${tpl.id}')" title="Buat catatan dari template ${escapeHtml(tpl.name)}"
+            class="px-2.5 py-1 rounded-xl border border-soft text-[11px] font-extrabold shrink-0 flex items-center gap-1.5 hover:brightness-95 transition"
+            style="background-color:${m.bg}; color:${m.text};">
+            <span>+ ${escapeHtml(tpl.name)}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function populateQuickAddNoteTemplates() {
+      const sel = document.getElementById('qa-note-template');
+      if (!sel) return;
+      quickAddSelectedTemplateId = '';
+      const list = Array.isArray(state.noteTemplates) ? state.noteTemplates : [];
+      sel.innerHTML = `<option value="">— Catatan Kosong —</option>` + list.map(t =>
+        `<option value="${t.id}">${escapeHtml(t.name)} (${escapeHtml(t.category)})</option>`
+      ).join('');
+    }
+
+    function applyTemplateToQuickAddNote(tplId) {
+      quickAddSelectedTemplateId = tplId || '';
+      if (!tplId) return;
+      const tpl = (state.noteTemplates || []).find(t => t.id === tplId);
+      if (!tpl) return;
+      document.getElementById('qa-note-title').value = tpl.title || tpl.name || '';
+      document.getElementById('qa-note-cat').value = tpl.category || 'Pribadi';
+      document.getElementById('qa-note-content').value = tpl.content || '';
+    }
+
+    function createNoteFromTemplate(tplId) {
+      const tpl = (state.noteTemplates || []).find(t => t.id === tplId);
+      if (!tpl) return;
+      const newNote = {
+        id: 'n_' + Date.now(),
+        title: tpl.title || tpl.name || 'Catatan Baru',
+        category: tpl.category || 'Pribadi',
+        content: tpl.content || '',
+        pinned: false,
+        updatedAt: TODAY_KEY,
+        checklist: Array.isArray(tpl.checklist)
+          ? tpl.checklist.map((text, idx) => ({ id: `ci_${Date.now()}_${idx}`, text, done: false }))
+          : []
+      };
+      state.notes.unshift(newNote);
+      activeNoteId = newNote.id;
+      saveState();
+      renderNotesTab();
+      renderHomeDashboard();
+      showToast(`Catatan dibuat dari template "${tpl.name}"!`, 'success');
+      if (window.innerWidth < 1024) {
+        const editorEl = document.getElementById('note-editor-body');
+        if (editorEl) editorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function saveActiveNoteAsTemplate() {
+      const note = state.notes.find(n => n.id === activeNoteId);
+      if (!note) return;
+      const cleanName = (note.title || '').trim() || 'Template Baru';
+      const newTpl = {
+        id: 'tpl_' + Date.now(),
+        name: cleanName.slice(0, 28),
+        category: note.category || 'Pribadi',
+        title: cleanName,
+        content: note.content || '',
+        checklist: Array.isArray(note.checklist)
+          ? note.checklist.map(ci => ci.text).filter(Boolean)
+          : []
+      };
+      if (!Array.isArray(state.noteTemplates)) state.noteTemplates = [];
+      state.noteTemplates.unshift(newTpl);
+      saveState();
+      renderNoteTemplateChips();
+      showToast(`"${newTpl.name}" disimpan sebagai template!`, 'success');
+      openNoteTemplateModal(newTpl.id);
+    }
+
+    function openNoteTemplateModal(editTplId = null) {
+      if (!Array.isArray(state.noteTemplates)) state.noteTemplates = createDefaultNoteTemplates();
+      const modal = document.getElementById('note-template-modal');
+      if (!modal) return;
+
+      renderTemplateManagerList();
+      if (editTplId) {
+        editNoteTemplate(editTplId);
+      } else if (state.noteTemplates.length > 0) {
+        editNoteTemplate(state.noteTemplates[0].id);
+      } else {
+        startNewTemplateForm();
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNoteTemplateModal() {
+      const modal = document.getElementById('note-template-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function renderTemplateManagerList() {
+      const wrap = document.getElementById('tpl-manager-list');
+      if (!wrap) return;
+      const currentEditId = document.getElementById('tpl-edit-id')?.value || '';
+      const list = Array.isArray(state.noteTemplates) ? state.noteTemplates : [];
+
+      if (list.length === 0) {
+        wrap.innerHTML = `<p class="text-xs text-sub text-center py-6">Belum ada template tersimpan.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(t => {
+        const isEditing = t.id === currentEditId;
+        const ckCount = Array.isArray(t.checklist) ? t.checklist.length : 0;
+        return `
+          <div class="wabi-surface p-2.5 space-y-2 transition" style="${isEditing ? 'border-color:#1A1F36; border-width:2px; background-color: var(--primary-soft);' : ''}">
+            <div class="flex items-start justify-between gap-1.5">
+              <button type="button" onclick="editNoteTemplate('${t.id}')" class="text-left min-w-0 flex-1">
+                <p class="text-xs font-extrabold text-main truncate">${escapeHtml(t.name)}</p>
+                <p class="text-[10px] text-sub truncate">${escapeHtml(t.title)} · ${ckCount} ceklis</p>
+              </button>
+              ${getCatBadgeHtml(t.category)}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="createNoteFromTemplate('${t.id}'); closeNoteTemplateModal();" class="wabi-btn-primary flex-1 py-1 text-[10px] font-extrabold">Pakai</button>
+              <button type="button" onclick="editNoteTemplate('${t.id}')" class="wabi-btn-ghost px-2.5 py-1 text-[10px] font-bold">Edit</button>
+              <button type="button" onclick="deleteNoteTemplate('${t.id}')" class="wabi-btn-ghost px-2 py-1 text-[10px] font-extrabold" style="color:#FF2E88;">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function startNewTemplateForm() {
+      document.getElementById('tpl-edit-id').value = '';
+      document.getElementById('tpl-editor-heading').textContent = 'Buat Template Baru';
+      document.getElementById('tpl-name').value = '';
+      document.getElementById('tpl-cat').value = 'Pribadi';
+      document.getElementById('tpl-title').value = '';
+      document.getElementById('tpl-content').value = '';
+      document.getElementById('tpl-new-check-input').value = '';
+      document.getElementById('tpl-delete-btn').classList.add('hidden');
+      document.getElementById('tpl-apply-now-btn').classList.add('hidden');
+      document.getElementById('tpl-save-btn').textContent = 'Simpan Template';
+      draftTemplateChecklist = [];
+      renderTemplateEditorChecklist();
+      renderTemplateManagerList();
+      document.getElementById('tpl-name').focus();
+    }
+
+    function editNoteTemplate(id) {
+      const tpl = (state.noteTemplates || []).find(t => t.id === id);
+      if (!tpl) {
+        startNewTemplateForm();
+        return;
+      }
+      document.getElementById('tpl-edit-id').value = tpl.id;
+      document.getElementById('tpl-editor-heading').textContent = `Edit Template: ${tpl.name}`;
+      document.getElementById('tpl-name').value = tpl.name || '';
+      document.getElementById('tpl-cat').value = tpl.category || 'Pribadi';
+      document.getElementById('tpl-title').value = tpl.title || '';
+      document.getElementById('tpl-content').value = tpl.content || '';
+      document.getElementById('tpl-new-check-input').value = '';
+      document.getElementById('tpl-delete-btn').classList.remove('hidden');
+      document.getElementById('tpl-apply-now-btn').classList.remove('hidden');
+      document.getElementById('tpl-save-btn').textContent = 'Simpan Perubahan';
+      draftTemplateChecklist = Array.isArray(tpl.checklist) ? [...tpl.checklist] : [];
+      renderTemplateEditorChecklist();
+      renderTemplateManagerList();
+    }
+
+    function renderTemplateEditorChecklist() {
+      const wrap = document.getElementById('tpl-editor-checklist');
+      if (!wrap) return;
+      if (draftTemplateChecklist.length === 0) {
+        wrap.innerHTML = `<p class="text-[11px] text-sub">Belum ada ceklis bawaan.</p>`;
+        return;
+      }
+      wrap.innerHTML = draftTemplateChecklist.map((txt, idx) => `
+        <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-xl border border-soft/20" style="background-color: var(--bg-card);">
+          <span class="text-xs font-medium text-main truncate">• ${escapeHtml(txt)}</span>
+          <button type="button" onclick="removeTemplateCheckItem(${idx})" class="text-xs font-bold text-sub hover:text-main px-1">✕</button>
+        </div>`).join('');
+    }
+
+    function addTemplateCheckItem() {
+      const inp = document.getElementById('tpl-new-check-input');
+      if (!inp || !inp.value.trim()) return;
+      draftTemplateChecklist.push(inp.value.trim());
+      inp.value = '';
+      renderTemplateEditorChecklist();
+    }
+
+    function removeTemplateCheckItem(idx) {
+      draftTemplateChecklist.splice(idx, 1);
+      renderTemplateEditorChecklist();
+    }
+
+    function saveNoteTemplateForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('tpl-edit-id').value;
+      const name = document.getElementById('tpl-name').value.trim();
+      const category = document.getElementById('tpl-cat').value || 'Pribadi';
+      const title = document.getElementById('tpl-title').value.trim();
+      const content = document.getElementById('tpl-content').value;
+      if (!name || !title) return;
+
+      if (!Array.isArray(state.noteTemplates)) state.noteTemplates = [];
+
+      if (editId) {
+        const idx = state.noteTemplates.findIndex(t => t.id === editId);
+        if (idx !== -1) {
+          state.noteTemplates[idx] = {
+            ...state.noteTemplates[idx],
+            name,
+            category,
+            title,
+            content,
+            checklist: [...draftTemplateChecklist]
+          };
+          showToast(`Template "${name}" berhasil diperbarui!`, 'success');
+        }
+      } else {
+        const newTpl = {
+          id: 'tpl_' + Date.now(),
+          name,
+          category,
+          title,
+          content,
+          checklist: [...draftTemplateChecklist]
+        };
+        state.noteTemplates.unshift(newTpl);
+        document.getElementById('tpl-edit-id').value = newTpl.id;
+        showToast(`Template baru "${name}" disimpan!`, 'success');
+      }
+
+      saveState();
+      renderNoteTemplateChips();
+      renderTemplateManagerList();
+      editNoteTemplate(document.getElementById('tpl-edit-id').value);
+    }
+
+    function applyEditingTemplateNow() {
+      const editId = document.getElementById('tpl-edit-id').value;
+      if (!editId) return;
+      createNoteFromTemplate(editId);
+      closeNoteTemplateModal();
+    }
+
+    function deleteEditingTemplate() {
+      const editId = document.getElementById('tpl-edit-id').value;
+      if (editId) deleteNoteTemplate(editId);
+    }
+
+    function deleteNoteTemplate(id) {
+      const tpl = (state.noteTemplates || []).find(t => t.id === id);
+      if (!tpl) return;
+      openConfirmModal('Hapus Template?', `Template "${tpl.name}" akan dihapus dari daftar template.`, () => {
+        state.noteTemplates = state.noteTemplates.filter(t => t.id !== id);
+        saveState();
+        renderNoteTemplateChips();
+        renderTemplateManagerList();
+        if (state.noteTemplates.length > 0) {
+          editNoteTemplate(state.noteTemplates[0].id);
+        } else {
+          startNewTemplateForm();
+        }
+        showToast('Template dihapus.');
+      });
+    }
+
+    function resetDefaultNoteTemplates() {
+      openConfirmModal('Pulihkan Template Bawaan?', 'Daftar template akan dikembalikan ke 4 template bawaan GenkiPlan.', () => {
+        state.noteTemplates = createDefaultNoteTemplates();
+        saveState();
+        renderNoteTemplateChips();
+        renderTemplateManagerList();
+        editNoteTemplate(state.noteTemplates[0].id);
+        showToast('Template bawaan dipulihkan!', 'success');
       });
     }
 
@@ -4207,7 +4611,7 @@
       document.getElementById('block-title').value = item.text;
       document.getElementById('block-category').value = item.category || 'Pekerjaan';
       document.getElementById('block-title').focus();
-      showToast('Silakan atur jamnya lalu klik + Tambah Agenda.');
+      showToast('Judul sudah diisi, silakan klik + Tambah Agenda.');
     }
 
     function rejectBrainDump(id) {
@@ -4248,7 +4652,7 @@
 
       let opts = `<option value="FROG">Fokus: ${escapeHtml(frogText)}</option>`;
       todayBlocks.forEach(b => {
-        opts += `<option value="${b.id}">${b.start} — ${escapeHtml(b.title)}</option>`;
+        opts += `<option value="${b.id}">${escapeHtml(b.title)}</option>`;
       });
       sel.innerHTML = opts;
     }
@@ -4476,18 +4880,16 @@
       }
 
       const slots = [
-        { start: '08:00', end: '09:30', focus: 'Sangat Tinggi', isFrog: true },
-        { start: '09:45', end: '11:15', focus: 'Tinggi', isFrog: false },
-        { start: '13:30', end: '14:30', focus: 'Sedang', isFrog: false }
+        { focus: 'Sangat Tinggi', isFrog: true },
+        { focus: 'Tinggi', isFrog: false },
+        { focus: 'Sedang', isFrog: false }
       ];
 
       prios.forEach((title, idx) => {
-        const s = slots[idx] || { start: '15:00', end: '16:00', focus: 'Sedang', isFrog: false };
+        const s = slots[idx] || { focus: 'Sedang', isFrog: false };
         state.blocks.push({
           id: `prio_${Date.now()}_${idx}`,
           date: tomorrowKey,
-          start: s.start,
-          end: s.end,
           title,
           category: 'Pekerjaan',
           focus: s.focus,
