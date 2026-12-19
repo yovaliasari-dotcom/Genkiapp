@@ -123,8 +123,25 @@
     }
 
     html {
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
+      height: auto;
+      overflow-y: visible;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      height: auto;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Pastikan gulir sentuh 1 jari selalu lancar di area yang dapat di-scroll */
+    .overflow-x-auto,
+    .overflow-y-auto {
+      -webkit-overflow-scrolling: touch;
     }
 
     /* Hindari jeda klik 300ms & tingkatkan responsivitas sentuhan di HP */
@@ -151,6 +168,9 @@
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
     .app-shell-safe {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px));
     }
     .fab-safe {
